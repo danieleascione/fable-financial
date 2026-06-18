@@ -1,0 +1,164 @@
+:root {
+  font-family: system-ui, -apple-system, 'Segoe UI', Roboto, sans-serif;
+  color-scheme: light dark;
+  --positive: #1a7f37;
+  --negative: #b35900;
+  --accent: #2563eb;
+  --card-bg: color-mix(in srgb, CanvasText 4%, Canvas);
+  --border: color-mix(in srgb, CanvasText 12%, Canvas);
+}
+
+body {
+  margin: 0 auto;
+  max-width: 64rem;
+  padding: 1.5rem;
+}
+
+header {
+  display: flex;
+  align-items: baseline;
+  justify-content: space-between;
+  gap: 1rem;
+  flex-wrap: wrap;
+}
+
+h1 {
+  font-size: 1.5rem;
+}
+
+h2 {
+  font-size: 0.95rem;
+  text-transform: uppercase;
+  letter-spacing: 0.04em;
+  opacity: 0.7;
+  margin-top: 0;
+}
+
+.grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(18rem, 1fr));
+  gap: 1rem;
+}
+
+.grid section {
+  background: var(--card-bg);
+  border: 1px solid var(--border);
+  border-radius: 0.75rem;
+  padding: 1rem 1.25rem;
+}
+
+.grid section.wide {
+  grid-column: 1 / -1;
+}
+
+.stats {
+  display: flex;
+  gap: 2rem;
+  flex-wrap: wrap;
+  margin: 0;
+}
+
+.stat dt {
+  font-size: 0.8rem;
+  opacity: 0.7;
+}
+
+.stat dd {
+  margin: 0.15rem 0 0;
+  font-size: 1.3rem;
+  font-variant-numeric: tabular-nums;
+}
+
+.stat.headline dd {
+  font-size: 1.8rem;
+  color: var(--accent);
+}
+
+.stat.positive dd {
+  color: var(--positive);
+}
+
+.stat.negative dd {
+  color: var(--negative);
+}
+
+.allocation,
+.accounts {
+  list-style: none;
+  margin: 0;
+  padding: 0;
+  display: flex;
+  flex-direction: column;
+  gap: 0.6rem;
+}
+
+.allocation li,
+.accounts li {
+  display: flex;
+  align-items: center;
+  gap: 0.75rem;
+}
+
+.allocation .label,
+.accounts .label {
+  flex: 0 0 7rem;
+}
+
+.allocation .bar {
+  flex: 1;
+  height: 0.6rem;
+  border-radius: 0.3rem;
+  background: var(--border);
+  overflow: hidden;
+}
+
+.allocation .fill {
+  display: block;
+  height: 100%;
+  background: var(--accent);
+}
+
+.value {
+  margin-left: auto;
+  font-variant-numeric: tabular-nums;
+  white-space: nowrap;
+}
+
+table.cashflow {
+  width: 100%;
+  border-collapse: collapse;
+  font-variant-numeric: tabular-nums;
+}
+
+table.cashflow th,
+table.cashflow td {
+  text-align: right;
+  padding: 0.4rem 0.6rem;
+  border-bottom: 1px solid var(--border);
+}
+
+table.cashflow th:first-child,
+table.cashflow td:first-child {
+  text-align: left;
+}
+
+td.positive {
+  color: var(--positive);
+}
+
+td.negative {
+  color: var(--negative);
+}
+
+.error {
+  background: #fde8e8;
+  color: #9b1c1c;
+  border: 1px solid #f8b4b4;
+  border-radius: 0.5rem;
+  padding: 0.75rem 1rem;
+  margin-bottom: 1rem;
+}
+
+.empty {
+  opacity: 0.6;
+}
