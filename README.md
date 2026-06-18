@@ -153,6 +153,9 @@ cd frontend && npm test
 - **Frontend** (`frontend/src/*.test.tsx`) — render the dashboard against a stubbed API
   port and assert on what the user sees.
 
+Both suites, plus the frontend type-check and production build, run on every push and
+pull request via [GitHub Actions](.github/workflows/ci.yml).
+
 A spec reads like this (`backend/src/acceptanceTest/.../NetWorthSpec.kt`):
 
 ```kotlin
