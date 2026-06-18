@@ -49,7 +49,11 @@ fun Account.toDto() = AccountDto(name, type.name, balance.plain())
 
 fun NewHoldingDto.toDomain(currency: Currency): Holding {
     require(name.isNotBlank()) { "Holding name must not be blank" }
-    return Holding(name, AssetClass.valueOf(assetClass), Money.of(value, currency))
+    val parsedClass = AssetClass.entries.firstOrNull { it.name == assetClass }
+        ?: throw IllegalArgumentException(
+            "Unknown asset class '$assetClass'. Valid classes: ${AssetClass.entries.joinToString { it.name }}"
+        )
+    return Holding(name, parsedClass, Money.of(value, currency))
 }
 
 fun IncomeStatement.toDto() =

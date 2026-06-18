@@ -50,10 +50,22 @@ class FinanceApiValidationTest {
     }
 
     @Test
-    fun `an unknown asset class is a 400`() = api {
+    fun `an unknown asset class is a 400 that lists the valid classes without leaking internals`() = api {
         val response = client.post("/api/holdings") {
             contentType(ContentType.Application.Json)
             setBody("""{"name":"Beanie Babies","assetClass":"COLLECTIBLES","value":"10.00"}""")
+        }
+        assertThat(response.status).isEqualTo(HttpStatusCode.BadRequest)
+        val body = response.bodyAsText()
+        assertThat(body).contains("COLLECTIBLES").contains("EQUITIES")
+        assertThat(body).doesNotContain("io.golden.finance")
+    }
+
+    @Test
+    fun `a blank holding name is a 400`() = api {
+        val response = client.post("/api/holdings") {
+            contentType(ContentType.Application.Json)
+            setBody("""{"name":"  ","assetClass":"CASH","value":"10.00"}""")
         }
         assertThat(response.status).isEqualTo(HttpStatusCode.BadRequest)
     }
